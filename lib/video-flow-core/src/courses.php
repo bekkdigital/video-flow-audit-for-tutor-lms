@@ -27,7 +27,7 @@ if ( ! function_exists( 'vfaudit_core_get_courses_with_video_counts' ) ) {
 			return array();
 		}
 
-		$cache_key = 'vfaudit_course_counts_' . ( $author_id > 0 ? $author_id : 'all' );
+		$cache_key = 'vfaudit_course_counts_' . (int) get_option( 'vfaudit_course_counts_cache_ver', 1 ) . '_' . ( $author_id > 0 ? $author_id : 'all' );
 		$cached    = get_transient( $cache_key );
 		if ( false !== $cached ) {
 			return $cached;
@@ -50,13 +50,16 @@ if ( ! function_exists( 'vfaudit_core_get_courses_with_video_counts' ) ) {
 	}
 
 	/**
-	 * Drop the cached course-count roll-ups (all author variants).
+	 * Invalidate the cached course-count roll-ups (all author variants) by
+	 * changing the version in their cache key. Unlike deleting the rows from
+	 * wp_options, this also works with a persistent object cache, where
+	 * transients never reach the database; the old entries simply expire.
+	 *
+	 * The new version is a microsecond timestamp rather than old + 1, so two
+	 * concurrent invalidations can never both write the same value (a lost
+	 * increment would let a scan cached in between survive the second one).
 	 */
 	function vfaudit_core_invalidate_course_counts_cache(): void {
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- targeted transient cleanup, no WP API for wildcard transient delete.
-		$wpdb->query(
-			"DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_vfaudit_course_counts\_%' OR option_name LIKE '\_transient\_timeout\_vfaudit_course_counts\_%'"
-		);
+		update_option( 'vfaudit_course_counts_cache_ver', (int) ( microtime( true ) * 1000000 ), false );
 	}
 }

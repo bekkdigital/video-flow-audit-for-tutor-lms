@@ -4,7 +4,7 @@ Tags: tutor lms, video audit, vimeo, youtube, bunny stream
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,6 +118,11 @@ No — that is [Video Flow for Tutor LMS](https://wpvideoflow.com/video-flow-for
 
 == Changelog ==
 
+= 1.1.1 =
+* Fix: the audit no longer shows stale video counts or image lists on sites with a persistent object cache (Redis, Memcached).
+* Fix: moving a lesson to another course now refreshes both courses.
+* Fix: permanently deleting a lesson now refreshes its course.
+
 = 1.1.0 =
 * New: Images tab per course — featured images, Tutor lesson attachments and images in content, with file size, alt text and where each image is used.
 * New: "Missing alt text", "Large file" and "Not in Media Library" flags.
@@ -134,6 +139,9 @@ No — that is [Video Flow for Tutor LMS](https://wpvideoflow.com/video-flow-for
 * Read-only — no external video-host API required.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Fixes stale audit results on sites with Redis or Memcached, and after moving or deleting lessons.
 
 = 1.1.0 =
 Adds a read-only image audit per course (missing alt text, large files) and renames the screen to Course Media Audit.
