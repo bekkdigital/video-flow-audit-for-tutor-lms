@@ -24,6 +24,7 @@
 /.phpunit.result.cache
 /CLAUDE.md
 /AGENTS.md
+/docs
 /README.md
 
 /lib/video-flow-core/README.md
